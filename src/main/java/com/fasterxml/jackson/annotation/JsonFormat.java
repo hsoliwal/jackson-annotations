@@ -245,6 +245,16 @@ public @interface JsonFormat
 
         /**
          * Value that indicates that (JSON) Array type should be used.
+         *<p>
+         * When used for POJOs, property values are written as elements of the Array,
+         * in order of properties (see {@link JsonPropertyOrder}), and are matched by
+         * position when reading.
+         *<p>
+         * NOTE: a property that is serialized but not deserialized -- such as one
+         * with {@code @JsonProperty(access = JsonProperty.Access.READ_ONLY)} -- has
+         * no position when reading: unless such properties are ordered last (with
+         * {@link JsonPropertyOrder}), values that follow will be bound to
+         * wrong properties.
          */
         ARRAY,
 
@@ -355,7 +365,7 @@ public @interface JsonFormat
         READ_UNKNOWN_ENUM_VALUES_USING_DEFAULT_VALUE,
 
         /**
-         * Override for {@code DeserializationFeature.READ_UNKNOWN_ENUM_VALUES_USING_DEFAULT_VALUE},
+         * Override for {@code DeserializationFeature.READ_DATE_TIMESTAMPS_AS_NANOSECONDS},
          * (counterpart to {@link #WRITE_DATE_TIMESTAMPS_AS_NANOSECONDS}),
          * similar constraints apply.
          *
@@ -413,7 +423,20 @@ public @interface JsonFormat
          *
          * @since 2.8
          */
-        ADJUST_DATES_TO_CONTEXT_TIME_ZONE
+        ADJUST_DATES_TO_CONTEXT_TIME_ZONE,
+
+        /**
+         * Override for <code>DeserializationFeature.FAIL_ON_DUPLICATE_SET_ELEMENTS</code>,
+         * which makes deserialization of {@link java.util.Set}s fail if an element to add
+         * is already contained in the {@code Set} (instead of being silently dropped).
+         * If existing {@code Set} is being updated (merged), this includes elements it
+         * contained before the update.
+         *<p>
+         * Only affects deserialization, has no effect on serialization.
+         *
+         * @since 2.24
+         */
+        FAIL_ON_DUPLICATE_SET_ELEMENTS
     }
 
     /**
