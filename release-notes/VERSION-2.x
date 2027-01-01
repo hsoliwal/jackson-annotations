@@ -14,6 +14,12 @@ NOTE: Jackson 3.x components rely on 2.x annotations; there are no separate
 === Releases ===
 ------------------------------------------------------------------------
 
+2.24 (not yet released)
+
+#378: Add `JsonFormat.Feature.FAIL_ON_DUPLICATE_SET_ELEMENTS`
+#380: Make `ObjectIdGenerator.IdKey` implement `Comparable`
+ (contributed by @pjfanning)
+
 2.23 (07-Nov-2026)
 
 No changes since 2.22
